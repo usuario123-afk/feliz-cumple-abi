@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños!</title>
+
+<!-- Fuente romántica -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #FFF0F5, #FFD1DC);
+    text-align: center;
+    color: #5A5A5A;
+    overflow-x: hidden;
+}
+
+/* Título */
+h1 {
+    font-size: 3rem;
+    margin-top: 30px;
+    color: #C2185B;
+    text-shadow: 2px 2px 5px #FFB6C1;
+    animation: bounce 1s infinite alternate;
+}
+
+/* Mensaje principal */
+p.mensaje {
+    font-size: 1.2rem;
+    max-width: 850px;
+    margin: 10px auto 60px auto;
+    line-height: 1.7;
+    color: #8B004B;
+    font-weight: 500;
+    background: rgba(255, 240, 245, 0.6);
+    padding: 15px 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #FFC0CB;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+/* Globos corazones */
+.balloons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.balloon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: pink;
+    transform: rotate(-45deg);
+    animation: float 6s linear infinite;
+}
+.balloon::before,
+.balloon::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: inherit;
+    border-radius: 50%;
+}
+.balloon::before { top: -20px; left: 0; }
+.balloon::after { top: 0; left: 20px; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(-45deg); opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-150px) rotate(-45deg); opacity: 0.8; }
+}
+
+/* Galería */
+.galeria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+.foto-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Marco rosa amigable */
+.foto-marco {
+    position: relative;
+    display: inline-block;
+    padding: 15px;
+    border-radius: 20px;
+    border: 5px solid #FFB6C1;
+    box-shadow: 0 0 15px #FF69B4, 0 0 0 6px #FFD1DC inset;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(145deg, #FFF0F5, #FFD1DC);
+}
+.foto-marco:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px 6px #FF69B4, 0 0 30px #FF1493 inset;
+}
+
+/* Corazones animados */
+.foto-marco::before,
+.foto-marco::after {
+    content: "💖💗💞";
+    position: absolute;
+    font-size: 1.2rem;
+    pointer-events: none;
+    animation: hearts 3s linear infinite;
+}
+.foto-marco::before { top: -10px; left: -10px; animation-delay: 0s; }
+.foto-marco::after { bottom: -10px; right: -10px; animation-delay: 1.5s; }
+
+@keyframes hearts {
+    0% { transform: translate(0,0) rotate(0deg); opacity: 0.9; }
+    50% { transform: translate(10px,-10px) rotate(15deg); opacity: 1; }
+    100% { transform: translate(0,-20px) rotate(-15deg); opacity: 0; }
+}
+
+.foto-marco img {
+    width: 160px;
+    border-radius: 15px;
+    display: block;
+}
+
+/* Botón */
+button {
+    margin-top: 10px;
+    padding: 7px 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #FF69B4;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+}
+button:hover {
+    background-color: #FF1493;
+    transform: scale(1.05);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+}
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 20px #FFB6C1;
+}
+.modal-content img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+.modal-content p {
+    color: #8B004B;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #8B004B;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Globos -->
+<div class="balloons">
+    <div class="balloon" style="left:5%; background:#FFB6C1;"></div>
+    <div class="balloon" style="left:25%; background:#FF69B4;"></div>
+    <div class="balloon" style="left:45%; background:#FFC0CB;"></div>
+    <div class="balloon" style="left:65%; background:#FFB6C1;"></div>
+    <div class="balloon" style="left:85%; background:#FF69B4;"></div>
+</div>
+
+<!-- Título y mensaje -->
+<h1>¡Feliz Cumpleaños!</h1>
+<p class="mensaje">
+Espero que la pases muy bien en este día tan especial. Tú sabes todo lo que siento por ti y quiero aprovechar para agradecerte por ser una persona que, en tan poco tiempo, me enseñó a ver las cosas de otra manera.  
+Gracias por escucharme; sabes que lo valoro muchísimo. Valoro cada aprendizaje y cada pequeño detalle, porque siempre que estamos juntos, todo es mejor. 💖
+</p>
+
+<!-- Galería -->
+<div class="galeria">
+  <div class="foto-container">
+    <div class="foto-marco">
+      <img src="img/Screenshot_20250811_153107_Gallery.jpg" alt="Imagen 1">
+    </div>
+    <button onclick="abrirModal('img/Screenshot_20250811_153107_Gallery.jpg','Siempre logras sacarme una sonrisa. Gracias por eso. 💗')">Ver más</button>
+  </div>
+
+  <div class="foto-container">
+    <div class="foto-marco">
+      <img src="img/Screenshot_20250813_130657_Gallery.jpg" alt="Imagen 2">
+    </div>
+    <button onclick="abrirModal('img/Screenshot_20250813_130657_Gallery.jpg','Contigo puedo ser yo, sin miedo ni máscaras. 💕')">Ver más</button>
+  </div>
+
+  <div class="foto-container">
+    <div class="foto-marco">
+      <img src="img/Screenshot_20250813_130701_Gallery.jpg" alt="Imagen 3">
+    </div>
+    <button onclick="abrirModal('img/Screenshot_20250813_130701_Gallery.jpg','Tus palabras me ayudan, y tu apoyo en los momentos difíciles significa mucho para mí. 💞')">Ver más</button>
+  </div>
+
+  <div class="foto-container">
+    <div class="foto-marco">
+      <img src="img/Screenshot_20250813_130715_Gallery.jpg" alt="Imagen 4">
+    </div>
+    <button onclick="abrirModal('img/Screenshot_20250813_130715_Gallery.jpg','Me gusta cómo eres... tan única y especial. 💖')">Ver más</button>
+  </div>
+
+  <div class="foto-container">
+    <div class="foto-marco">
+      <img src="img/Screenshot_20250813_130610_Gallery.jpg" alt="Imagen 5">
+    </div>
+    <button onclick="abrirModal('img/Screenshot_20250813_130610_Gallery.jpg','Tu esencia es única, como tu forma de ver el mundo. 💕')">Ver más</button>
+  </div>
+
+  <!-- Imagen 6 -->
+  <div class="foto-container">
+    <div class="foto-marco">
+      <img src="img/Screenshot_20250813_130544_Gallery.jpg" alt="Imagen 6">
+    </div>
+    <button onclick="abrirModal('img/Screenshot_20250813_130544_Gallery.jpg','Solo quería decirte que me encantas. No es solo tu físico, es tu forma de ser, tu corazón y cómo me hiciste sentir acompañado cuando más lo necesitaba. 💖')">Ver más</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <img id="modal-img" src="" alt="Imagen">
+        <p id="modal-text"></p>
+    </div>
+</div>
+
+<script>
+function abrirModal(imagen, texto) {
+    document.getElementById('modal-img').src = imagen;
+    document.getElementById('modal-text').innerText = texto;
+    document.getElementById('modal').style.display = 'block';
+}
+function cerrarModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+window.onclick = function(event) {
+    const modal = document.getElementById('modal');
+    if (event.target === modal) modal.style.display = 'none';
+}
+</script>
+</body>
+</html>
